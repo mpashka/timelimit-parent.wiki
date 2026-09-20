@@ -49,14 +49,14 @@ Do not cache `index.html` and `config.json` for long. `GOOGLE_CLIENT_ID=... npm 
 «Войти через Google» button (needs a Google OAuth client and the patched server).
 
 Try it without a server: `npm run web:mock` serves the console on
-`http://127.0.0.1:5173/console/` with a fake API (code `new` — a mail without a family, `000` — wrong
+`http://127.0.0.1:5180/console/` with a fake API (code `new` — a mail without a family, `000` — wrong
 code). All screenshots in this wiki come from the mock with fake data.
 
 ### First sign-in: create the family (≈ 16 steps)
 
 | | |
 | --- | --- |
-| <img src="images/01-sign-in.png" width="260"> | **1.** Open the console, enter the parent mail, «Прислать код» (send code). **2.** Enter the three words from the mail, «Дальше». |
+| <img src="images/01-sign-in.png" width="260"> | **1.** Open the console, enter the parent mail, «Прислать код» (send code). **2.** Enter the three words from the mail, «Открыть веб-админку» (open the console). |
 | <img src="images/02-create-family.png" width="260"> | **3.** No family on this mail yet → your name and the **parent password**, «Создать семью». The password is hashed in the browser; it only unlocks parent mode on the child's device and is not needed for the console. |
 | <img src="images/03-add-child.png" width="260"> | **4.** «Кого ограничиваем?» (who is restricted): child name, «Добавить ребёнка». Categories «Разрешено» (allowed) and «Игры» (games) are created. |
 | <img src="images/04-device-code.png" width="260"> | **5.** «Подключить устройство» (connect device) shows a five-word code, valid 3 hours and once. The page notices by itself when the device joins. |
@@ -89,9 +89,9 @@ adb shell dpm set-device-owner \
 
 ## По-русски
 
-Нужны свой сервер синхронизации (облако апстрима не подходит: пульт отдаётся с того же адреса, что
-и сервер), собранный пульт под `/console/` и TimeLimit на детском устройстве. Фильтр сайтов и вход
-через Google требуют доработанного сервера (ветка `parent-console`, пока не опубликована), фильтр ещё
+Нужны свой сервер синхронизации (облако апстрима не подходит: веб-админка отдаётся с того же адреса,
+что и сервер), собранная веб-админка под `/console/` и TimeLimit на детском устройстве. Фильтр
+сайтов и вход через Google требуют доработанного сервера (ветка `parent-console`, пока не опубликована), фильтр ещё
 и нашей сборки Android и роли device owner. Порядок: почта → код из письма → имя и пароль родителя →
 имя ребёнка → код из пяти слов → на детском устройстве «select custom server», «connected mode», код.
 Всего у родителя ≈ 16 шагов.
